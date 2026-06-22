@@ -30,7 +30,9 @@
         });
     
         const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-        const quantity= Number(quantitySelector.value);
+        const quantity = quantitySelector 
+         ? Number(quantitySelector.value)
+         : 1;
     
         if (matchingItem) {
           matchingItem.quantity+=quantity;
@@ -98,4 +100,17 @@ export function updateDeliveryOption(productId,deliveryOptionId){
 
 }
 
+
+export async function loadCartFetch(){
+  const response = await fetch('https://supersimplebackend.dev/cart');
+  const text = await response.text();
+  console.log(text);
+  return text;
+} 
+
+
+export function resetCart(){
+  cart=[];
+  saveToStorage();
+}
         
